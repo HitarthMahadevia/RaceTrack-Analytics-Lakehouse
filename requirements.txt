@@ -1,0 +1,21 @@
+﻿# Core dependencies
+pyspark==3.4.0
+databricks-cli==0.18.0
+
+# Data Quality
+great-expectations==0.18.0
+
+# Modern transformations
+dbt-core==1.7.0
+dbt-databricks==1.7.0
+
+# Machine Learning
+mlflow==2.9.0
+scikit-learn==1.3.0
+xgboost==2.0.0
+pandas==2.0.0
+numpy==1.24.0
+
+# Utilities
+pyyaml==6.0
+python-dotenv==1.0.0

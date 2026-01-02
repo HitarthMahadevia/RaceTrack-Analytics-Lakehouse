@@ -1,0 +1,43 @@
+﻿name: 'f1_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'f1_databricks'
+
+model-paths: ['models']
+analysis-paths: ['analyses']
+test-paths: ['tests']
+seed-paths: ['seeds']
+macro-paths: ['macros']
+snapshot-paths: ['snapshots']
+
+target-path: 'target'
+clean-targets:
+  - 'target'
+  - 'dbt_packages'
+
+models:
+  f1_analytics:
+    # Staging models - clean raw data
+    staging:
+      +materialized: view
+      +schema: staging
+      
+    # Intermediate models - business logic
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+      
+    # Marts - final analytics tables
+    marts:
+      +materialized: table
+      +schema: presentation
+
+seeds:
+  +schema: seeds
+
+on-run-start:
+  - "{{ log('Starting dbt run for F1 Analytics', info=True) }}"
+
+on-run-end:
+  - "{{ log('Completed dbt run for F1 Analytics', info=True) }}"

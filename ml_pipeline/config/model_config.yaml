@@ -1,0 +1,37 @@
+﻿# MLflow Model Configuration
+
+# Prediction types
+prediction_tasks:
+  - task: race_winner
+    type: classification
+    target: is_winner
+    description: "Predict if driver will win the race"
+    
+  - task: podium_finish
+    type: classification
+    target: podium_position
+    description: "Predict finishing position (1st/2nd/3rd/other)"
+    
+  - task: points_prediction
+    type: regression
+    target: points
+    description: "Predict points scored"
+
+# Model registry
+registry:
+  staging_alias: "staging"
+  production_alias: "production"
+  archive_after_days: 90
+
+# Deployment
+deployment:
+  batch_size: 1000
+  prediction_frequency: "weekly"
+  endpoint_name: "f1-race-predictions"
+
+# Monitoring
+monitoring:
+  track_data_drift: true
+  track_model_performance: true
+  alert_on_degradation: true
+  performance_threshold: 0.65

@@ -1,0 +1,66 @@
+﻿# MLflow Training Configuration
+
+# Model training parameters
+training:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  
+# Feature engineering
+features:
+  driver_features:
+    - win_rate
+    - podium_rate
+    - avg_finish_position
+    - dnf_rate
+    - career_points
+    - recent_form_last_5
+  
+  team_features:
+    - team_win_rate
+    - team_podium_rate
+    - team_reliability
+    - championships_won
+  
+  circuit_features:
+    - circuit_type
+    - avg_speed
+    - overtaking_difficulty
+  
+  race_features:
+    - grid_position
+    - qualifying_gap_to_pole
+    - weather_condition
+
+# Model parameters
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    random_state: 42
+    
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    random_state: 42
+    
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    random_state: 42
+
+# MLflow settings
+mlflow:
+  experiment_name: "f1_race_predictions"
+  run_name_prefix: "race_winner_"
+  tracking_uri: "databricks"
+  model_name: "f1_race_winner_model"
+  
+# Performance thresholds
+thresholds:
+  min_accuracy: 0.70
+  min_precision: 0.65
+  min_recall: 0.60

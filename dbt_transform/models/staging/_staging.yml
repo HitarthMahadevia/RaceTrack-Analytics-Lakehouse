@@ -1,0 +1,119 @@
+﻿version: 2
+
+models:
+  - name: stg_circuits
+    description: Staging model for F1 circuits data
+    columns:
+      - name: circuit_id
+        description: Unique identifier for circuit
+        tests:
+          - unique
+          - not_null
+      - name: circuit_ref
+        description: Circuit reference code
+      - name: name
+        description: Circuit name
+        tests:
+          - not_null
+      - name: location
+        description: Circuit location/city
+      - name: country
+        description: Country where circuit is located
+      - name: latitude
+        description: Circuit latitude
+      - name: longitude
+        description: Circuit longitude
+
+  - name: stg_races
+    description: Staging model for F1 races data
+    columns:
+      - name: race_id
+        description: Unique identifier for race
+        tests:
+          - unique
+          - not_null
+      - name: race_year
+        description: Year of the race
+        tests:
+          - not_null
+      - name: round
+        description: Round number in season
+      - name: circuit_id
+        description: Foreign key to circuits
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_circuits')
+              field: circuit_id
+      - name: race_name
+        description: Name of the race
+      - name: race_date
+        description: Date of the race
+
+  - name: stg_drivers
+    description: Staging model for F1 drivers data
+    columns:
+      - name: driver_id
+        description: Unique identifier for driver
+        tests:
+          - unique
+          - not_null
+      - name: driver_ref
+        description: Driver reference code
+      - name: driver_number
+        description: Driver racing number
+      - name: code
+        description: Three-letter driver code
+      - name: forename
+        description: Driver first name
+      - name: surname
+        description: Driver last name
+      - name: nationality
+        description: Driver nationality
+
+  - name: stg_constructors
+    description: Staging model for F1 constructors/teams data
+    columns:
+      - name: constructor_id
+        description: Unique identifier for constructor
+        tests:
+          - unique
+          - not_null
+      - name: constructor_ref
+        description: Constructor reference code
+      - name: name
+        description: Constructor/team name
+      - name: nationality
+        description: Constructor nationality
+
+  - name: stg_results
+    description: Staging model for F1 race results data
+    columns:
+      - name: result_id
+        description: Unique identifier for result
+        tests:
+          - unique
+          - not_null
+      - name: race_id
+        description: Foreign key to races
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_races')
+              field: race_id
+      - name: driver_id
+        description: Foreign key to drivers
+        tests:
+          - not_null
+      - name: constructor_id
+        description: Foreign key to constructors
+        tests:
+          - not_null
+      - name: position
+        description: Finishing position
+      - name: points
+        description: Points scored
+      - name: laps
+        description: Number of laps completed
+      - name: grid
+        description: Starting grid position
